@@ -1,8 +1,8 @@
 # 88API-Image-Gen
 
-**一个插件，调用 [88API](https://88api.ai/) 的全部生图模型。** 在 Claude Code、Codex、ZCode 等 Agent 客户端里直接用中文说「画一张……」「把这张图改成……」，插件会选对模型、走对接口、把图存到本地。
+**一个插件，调用 [88API](https://88api.net/) 的全部生图模型。** 在 Claude Code、Codex、ZCode 等 Agent 客户端里直接用中文说「画一张……」「把这张图改成……」，插件会选对模型、走对接口、把图存到本地。
 
-- **模型全覆盖**：GPT Image、Gemini（Nano Banana）、Grok Imagine、Seedream、Midjourney，共 17 个模型
+- **模型全覆盖**：GPT Image、Gemini（Nano Banana）、Grok Imagine、Seedream、Midjourney，共 20 个模型
 - **文生图、改图、多参考图**：本地图片或公网图片链接都能当参考图
 - **1K / 2K / 4K、比例、质量档位、透明背景**：一个参数，插件换算成各模型自己的写法
 - **上新模型不用等插件升级**：模型能力来自 88API 文档站，插件每天自动更新
@@ -44,7 +44,7 @@
 
 **2. 准备一个 88API Key**
 
-登录 [88api.ai](https://88api.ai/)，在「API 密钥」页面创建一个 Key，分组选 `auto`。一个 Key 就够，并发由 88API 自动分配。
+登录 [88api.net](https://88api.net/)，在「API 密钥」页面创建一个 Key，分组选 `auto`。一个 Key 就够，并发由 88API 自动分配。
 
 ![创建 API Key](docs/assets/88api-create-image-key.png)
 
@@ -73,12 +73,12 @@ Codex 里在输入框输入 `@` 选择 **88API-Image-Gen** 再描述；Claude Co
 | --- | --- | --- | --- | --- |
 | GPT Image | `gpt-image-2`（默认）、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst` | 通用出图和改图，精确像素尺寸 | 1K / 2K / 4K | 按张 |
 | GPT Image 原生参数 | `az-gpt-image-2`、`az-gpt-image-2.5-flare`、`az-gpt-image-2.5-sunburst` | 透明背景、指定输出格式、更高质量档位、单次多张 | 1K / 2K / 4K | 按 token |
-| Gemini（Nano Banana） | `gemini-3.1-flash-image`、`gemini-nano-banana-2.1`、`gemini-3-pro-image` | 文字渲染、人物一致性、按参考图精修 | 1K / 2K / 4K | 按次 |
+| Gemini（Nano Banana） | `gemini-3.1-flash-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3`、`gemini-3-pro-image` | 文字渲染、人物一致性、按参考图精修 | 1K / 2K / 4K | 按次 |
 | Grok Imagine | `grok-imagine-image`、`grok-imagine-image-quality`、`grok-imagine-image-2.0`、`grok-imagine-edit` | 出图快、比例多（15 种） | 1K / 2K | 按张 |
-| Seedream | `doubao-seedream-5-0-pro` | 商业视觉、海报，支持最多 14 张公网参考图 | 1K / 2K | 按张 |
-| Midjourney | `midjourney-v8.2`、`midjourney-v8.2-fast`、`midjourney-v8.2-turbo` | 艺术创作、概念设计，一次出 4 张 | — | 按次 |
+| Seedream | `doubao-seedream-5-5`（支持 4K）、`doubao-seedream-5-0-pro`、`doubao-seedream-5-0-flash` | 商业视觉、海报，最多 10 张参考图（本地文件或链接） | 1K / 2K（5-5 到 4K） | 按张 |
+| Midjourney | `midjourney-v8.2`、`midjourney-v8.2-fast`、`midjourney-v8.2-turbo` | 艺术创作、概念设计，一次出 4 张，可带最多 10 张参考图 | — | 按次 |
 
-具体价格以 [88API 模型广场](https://88api.ai/pricing) 为准。你的 Key 能用哪些模型，可以让 Agent 运行 `--list-models` 查看（免费），结果里 `available: true` 的就是当前分组可用的模型。
+具体价格以 [88API 模型广场](https://88api.net/pricing) 为准。你的 Key 能用哪些模型，可以让 Agent 运行 `--list-models` 查看（免费），结果里 `available: true` 的就是当前分组可用的模型。
 
 ## 参数速查
 
@@ -121,7 +121,7 @@ Codex 里在输入框输入 `@` 选择 **88API-Image-Gen** 再描述；Claude Co
 - **免费查清状态**：每次付费运行都会留提交记录。客户端中断了、不确定有没有出图时，运行 `--job-status` 就能看到每个请求是已保存、未发出、被拒绝，还是状态未知（可能已扣费）。
 - **结果下载失败可免费重下**：图已生成但下载失败时，插件会先免费重试，并保存结果链接，之后可以用 `--retry-download` 再下一次。
 - **Key 只存在本机**：保存在 `~/.88api/image-gen.json`，本机所有客户端共用；还没配置时会直接复用视频插件 88API-Video-Studio 保存的 Key，不用再配一次。Agent 只显示脱敏后的 Key。不想把 Key 发进对话，也可以设置环境变量 `API88_KEY`。只在信任的对话里提供 Key，不要贴到 Issue、公开聊天或截图里。
-- **模型清单只能指向 88API**：清单来自 `https://88api.ai/helper/image-models.json`，只允许 88api.ai 上固定的接口路径；格式不对或被篡改时，插件改用本机缓存或内置快照。
+- **模型清单只能指向 88API**：清单来自 `https://88api.net/helper/image-models.json`，只允许 88api.net 上固定的接口路径；格式不对或被篡改时，插件改用本机缓存或内置快照。
 
 ## 长任务与中断
 
@@ -204,8 +204,8 @@ node generate.mjs --job-status
 
 ## 项目信息
 
-- 版本：`3.1.3`
+- 版本：`3.2.0`
 - GitHub：[blackdm666/88API-image-gen](https://github.com/blackdm666/88API-image-gen)
 - 插件名：`88api-image-gen@88api-plugins`（Claude Code、Codex、ZCode 相同）；DeepSeek Harness 插件包名 `88api-image-gen`
 - 开发说明：[docs/项目说明.md](docs/项目说明.md)
-- 更新说明：[v3.1.3](docs/更新说明-v3.1.3.md)；[v3.1.2](docs/更新说明-v3.1.2.md)；[v3.1.1](docs/更新说明-v3.1.1.md)；[v3.1.0](docs/更新说明-v3.1.0.md)；[v3.0.4](docs/更新说明-v3.0.4.md)；[v3.0.3](docs/更新说明-v3.0.3.md)；[v3.0.2](docs/更新说明-v3.0.2.md)；[v3.0.1](docs/更新说明-v3.0.1.md)；[v3.0.0](docs/更新说明-v3.0.0.md)；[v2.3.0](docs/更新说明-v2.3.0.md)；[v2.2.0](docs/更新说明-v2.2.0.md)；[v2.1.0](docs/更新说明-v2.1.0.md)；[v2.0.0 破坏性变更](docs/更新说明-v2.0.0.md)
+- 更新说明：[v3.2.0](docs/更新说明-v3.2.0.md)；[v3.1.3](docs/更新说明-v3.1.3.md)；[v3.1.2](docs/更新说明-v3.1.2.md)；[v3.1.1](docs/更新说明-v3.1.1.md)；[v3.1.0](docs/更新说明-v3.1.0.md)；[v3.0.4](docs/更新说明-v3.0.4.md)；[v3.0.3](docs/更新说明-v3.0.3.md)；[v3.0.2](docs/更新说明-v3.0.2.md)；[v3.0.1](docs/更新说明-v3.0.1.md)；[v3.0.0](docs/更新说明-v3.0.0.md)；[v2.3.0](docs/更新说明-v2.3.0.md)；[v2.2.0](docs/更新说明-v2.2.0.md)；[v2.1.0](docs/更新说明-v2.1.0.md)；[v2.0.0 破坏性变更](docs/更新说明-v2.0.0.md)
