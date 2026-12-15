@@ -17,11 +17,11 @@ import {
 } from "./catalog.mjs";
 import { buildGeminiChatBody, decodeBase64Image, geminiStageError, parseGeminiChatResponse, postJsonOverHttps, safeErrorText } from "./gemini.mjs";
 
-const API_ROOT = "https://88api.ai";
+const API_ROOT = "https://88api.net";
 const IMAGES_EDITS_URL = `${API_ROOT}/v1/images/edits`;
 const CHAT_COMPLETIONS_URL = `${API_ROOT}/v1/chat/completions`;
 const MODELS_URL = `${API_ROOT}/v1/models`;
-const PLUGIN_VERSION = "3.1.3";
+const PLUGIN_VERSION = "3.2.0";
 const DEFAULT_MODEL = "gpt-image-2";
 // Model ids from older plugin versions: gpt-image-2-4k became gpt-image-2 + 4K.
 const LEGACY_MODEL_ALIASES = { "gpt-image-2-4k": { model: "gpt-image-2", resolution: "4K" } };
@@ -78,7 +78,7 @@ const DEFAULTS = {
   count: 1,
   concurrency: 3,
 };
-const API_SIZE_LIMIT_NOTICE = "图像请求规格与实际计费以 88api.ai 控制台为准。";
+const API_SIZE_LIMIT_NOTICE = "图像请求规格与实际计费以 88api.net 控制台为准。";
 const WORKER_ID_PREFIX = "worker-";
 const DEFAULT_WORKER_NAME = "default";
 const DEFAULT_WORKER_COOLDOWN_MS = 60_000;
@@ -3873,10 +3873,11 @@ async function runModelConfigSelfTest() {
   const editRulesOk = !!grok && !!seedream
     && editVariantFor("grok-imagine-image", [{}, {}, {}]).upload === "json"
     && rejects(() => editVariantFor("grok-imagine-image", [{}, {}, {}, {}]))
-    && editVariantFor("doubao-seedream-5-0-pro", [{}]).upload === "multipart"
+    && editVariantFor("doubao-seedream-5-0-pro", [{}, {}]).upload === "multipart"
     && editVariantFor("doubao-seedream-5-0-pro", [{ url: "https://example.com/a.png" }, { url: "https://example.com/b.png" }]).endpoint === "/v1/images/generations"
-    && rejects(() => editVariantFor("doubao-seedream-5-0-pro", [{}, {}]))
-    && rejects(() => editVariantFor("midjourney-v8.2", [{}]));
+    && editVariantFor("doubao-seedream-5-0-pro", [{}, { url: "https://example.com/b.png" }]).upload === "json"
+    && rejects(() => editVariantFor("doubao-seedream-5-0-pro", Array.from({ length: 11 }, () => ({}))))
+    && rejects(() => editVariantFor("midjourney-v8.2", Array.from({ length: 11 }, () => ({}))));
   const planRulesOk = rejects(() => resolveRequestPlan(grok, { resolution: "4K" }))
     && rejects(() => resolveRequestPlan(modelEntry("gemini-3-pro-image"), { ratio: "1:4" }))
     && rejects(() => resolveRequestPlan(modelEntry("gpt-image-2"), { background: "transparent" }))
@@ -4301,7 +4302,7 @@ CONFIG
   --get-config
   --config-path
   --list-models                 models in the 88API catalog, marked available/unavailable for the saved Key
-  --refresh-models              reload the model catalog from ${"https://88api.ai/helper/image-models.json"} now
+  --refresh-models              reload the model catalog from ${"https://88api.net/helper/image-models.json"} now
   --set-model <MODEL>           change the long-term default model (factory default ${DEFAULT_MODEL})
   --set-key <YOUR_88API_KEY>
   --set-quick-mode --aspect R --resolution 1K|2K|4K --count 1..${MAX_GENERATION_COUNT}
@@ -4309,7 +4310,7 @@ CONFIG
 
 FIRST USE
   runtime: Node.js 18+ (Python is not required)
-  create one API Key at https://88api.ai/ and select the auto group
+  create one API Key at https://88api.net/ and select the auto group
   one Key is sufficient; 88API automatically allocates concurrent requests upstream
 
 GENERATE

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "apiBase": "https://api.88api.ai",
-  "docsBase": "https://88api.ai",
+  "apiBase": "https://api.88api.net",
+  "docsBase": "https://88api.net",
   "source": "content/docs/zh/api/image/*.mdx frontmatter imageModels",
   "models": [
     {
@@ -701,7 +701,7 @@
     {
       "id": "gemini-3.1-flash-image",
       "protocol": "gemini-chat",
-      "billing": "request",
+      "billing": "image",
       "summary": "Nano Banana 2，速度最快、价格最低，适合快速创作和日常修图。",
       "generate": {
         "endpoint": "/v1/chat/completions"
@@ -799,7 +799,7 @@
     {
       "id": "gemini-nano-banana-2.1",
       "protocol": "gemini-chat",
-      "billing": "request",
+      "billing": "image",
       "summary": "Nano Banana 2 的升级版，兼顾速度与画质，人物一致性好。",
       "generate": {
         "endpoint": "/v1/chat/completions"
@@ -895,9 +895,107 @@
       "docs": "/zh/docs/api/image/gemini-image/"
     },
     {
-      "id": "gemini-3-pro-image",
+      "id": "gemini-nano-banana-3",
       "protocol": "gemini-chat",
       "billing": "request",
+      "summary": "Nano Banana 3，新一代 Nano Banana 图片模型，与 2.1 同价。",
+      "generate": {
+        "endpoint": "/v1/chat/completions"
+      },
+      "edit": [
+        {
+          "endpoint": "/v1/chat/completions",
+          "upload": "json",
+          "field": "image_url",
+          "maxImages": 14,
+          "sources": [
+            "data-uri",
+            "url"
+          ]
+        }
+      ],
+      "size": {
+        "param": "image_config",
+        "ratios": [
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9"
+        ],
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "defaultResolution": "1K",
+        "resolutionValues": {
+          "1K": "1K",
+          "2K": "2K",
+          "4K": "4K"
+        },
+        "pixels": {
+          "1K": {
+            "1:1": "1024x1024",
+            "2:3": "832x1248",
+            "3:2": "1248x832",
+            "3:4": "864x1152",
+            "4:3": "1152x864",
+            "4:5": "895x1120",
+            "5:4": "1120x895",
+            "9:16": "756x1344",
+            "16:9": "1344x756",
+            "21:9": "1493x640"
+          },
+          "2K": {
+            "1:1": "2048x2048",
+            "2:3": "1664x2496",
+            "3:2": "2496x1664",
+            "3:4": "1752x2336",
+            "4:3": "2336x1752",
+            "4:5": "1817x2272",
+            "5:4": "2272x1817",
+            "9:16": "1530x2720",
+            "16:9": "2720x1530",
+            "21:9": "3061x1312"
+          },
+          "4K": {
+            "1:1": "4096x4096",
+            "2:3": "3328x4992",
+            "3:2": "4992x3328",
+            "3:4": "3504x4672",
+            "4:3": "4672x3504",
+            "4:5": "3634x4544",
+            "5:4": "4544x3634",
+            "9:16": "3060x5440",
+            "16:9": "5440x3060",
+            "21:9": "6122x2624"
+          }
+        }
+      },
+      "n": {
+        "max": 1
+      },
+      "references": {
+        "formats": [
+          "png",
+          "jpeg",
+          "webp",
+          "gif"
+        ],
+        "maxBytes": 7000000
+      },
+      "docs": "/zh/docs/api/image/gemini-image/"
+    },
+    {
+      "id": "gemini-3-pro-image",
+      "protocol": "gemini-chat",
+      "billing": "image",
       "summary": "Nano Banana Pro，文字渲染最准，适合复杂构图和专业设计。",
       "generate": {
         "endpoint": "/v1/chat/completions"
@@ -1474,6 +1572,27 @@
       "generate": {
         "endpoint": "/v1/images/generations"
       },
+      "edit": [
+        {
+          "endpoint": "/v1/images/generations",
+          "upload": "json",
+          "field": "image_urls",
+          "maxImages": 10,
+          "sources": [
+            "url",
+            "data-uri"
+          ]
+        },
+        {
+          "endpoint": "/v1/images/edits",
+          "upload": "multipart",
+          "field": "image",
+          "maxImages": 10,
+          "sources": [
+            "file"
+          ]
+        }
+      ],
       "size": {
         "param": "prompt-ar",
         "ratios": [
@@ -1491,6 +1610,12 @@
       "n": {
         "max": 1,
         "imagesPerRequest": 4
+      },
+      "options": {
+        "responseFormat": [
+          "url",
+          "b64_json"
+        ]
       },
       "docs": "/zh/docs/api/image/midjourney-proxy-image/"
     },
@@ -1502,6 +1627,27 @@
       "generate": {
         "endpoint": "/v1/images/generations"
       },
+      "edit": [
+        {
+          "endpoint": "/v1/images/generations",
+          "upload": "json",
+          "field": "image_urls",
+          "maxImages": 10,
+          "sources": [
+            "url",
+            "data-uri"
+          ]
+        },
+        {
+          "endpoint": "/v1/images/edits",
+          "upload": "multipart",
+          "field": "image",
+          "maxImages": 10,
+          "sources": [
+            "file"
+          ]
+        }
+      ],
       "size": {
         "param": "prompt-ar",
         "ratios": [
@@ -1519,6 +1665,12 @@
       "n": {
         "max": 1,
         "imagesPerRequest": 4
+      },
+      "options": {
+        "responseFormat": [
+          "url",
+          "b64_json"
+        ]
       },
       "docs": "/zh/docs/api/image/midjourney-proxy-image/"
     },
@@ -1530,6 +1682,27 @@
       "generate": {
         "endpoint": "/v1/images/generations"
       },
+      "edit": [
+        {
+          "endpoint": "/v1/images/generations",
+          "upload": "json",
+          "field": "image_urls",
+          "maxImages": 10,
+          "sources": [
+            "url",
+            "data-uri"
+          ]
+        },
+        {
+          "endpoint": "/v1/images/edits",
+          "upload": "multipart",
+          "field": "image",
+          "maxImages": 10,
+          "sources": [
+            "file"
+          ]
+        }
+      ],
       "size": {
         "param": "prompt-ar",
         "ratios": [
@@ -1548,13 +1721,19 @@
         "max": 1,
         "imagesPerRequest": 4
       },
+      "options": {
+        "responseFormat": [
+          "url",
+          "b64_json"
+        ]
+      },
       "docs": "/zh/docs/api/image/midjourney-proxy-image/"
     },
     {
       "id": "doubao-seedream-5-0-pro",
       "protocol": "openai-images",
       "billing": "image",
-      "summary": "Seedream 5.0 Pro，文生图与图生图，1K / 2K 两档按张计费。",
+      "summary": "Seedream 5.0 Pro，画面细节和质感最好，适合商业视觉、海报；带参考图时出图较慢。",
       "generate": {
         "endpoint": "/v1/images/generations"
       },
@@ -1563,16 +1742,17 @@
           "endpoint": "/v1/images/generations",
           "upload": "json",
           "field": "images",
-          "maxImages": 14,
+          "maxImages": 10,
           "sources": [
-            "url"
+            "url",
+            "data-uri"
           ]
         },
         {
           "endpoint": "/v1/images/edits",
           "upload": "multipart",
           "field": "image",
-          "maxImages": 1,
+          "maxImages": 10,
           "sources": [
             "file"
           ]
@@ -1587,18 +1767,164 @@
           "1K",
           "2K"
         ],
+        "defaultResolution": "1K",
         "resolutionValues": {
           "1K": "1K",
           "2K": "2K"
         }
       },
       "n": {
-        "max": 4
+        "max": 1
       },
       "options": {
+        "outputFormat": [
+          "jpeg",
+          "png"
+        ],
         "responseFormat": [
           "url",
           "b64_json"
+        ]
+      },
+      "references": {
+        "formats": [
+          "png",
+          "jpeg",
+          "webp"
+        ]
+      },
+      "docs": "/zh/docs/api/image/seedream-5-pro/"
+    },
+    {
+      "id": "doubao-seedream-5-5",
+      "protocol": "openai-images",
+      "billing": "image",
+      "summary": "Seedream 5.5，新一代模型，出图快、单价低，支持 4K；参考图按张另计费，默认输出 PNG 原图。",
+      "generate": {
+        "endpoint": "/v1/images/generations"
+      },
+      "edit": [
+        {
+          "endpoint": "/v1/images/generations",
+          "upload": "json",
+          "field": "images",
+          "maxImages": 10,
+          "sources": [
+            "url",
+            "data-uri"
+          ]
+        },
+        {
+          "endpoint": "/v1/images/edits",
+          "upload": "multipart",
+          "field": "image",
+          "maxImages": 10,
+          "sources": [
+            "file"
+          ]
+        }
+      ],
+      "size": {
+        "param": "size-tier",
+        "ratios": [
+          "auto"
+        ],
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "defaultResolution": "1K",
+        "resolutionValues": {
+          "1K": "1K",
+          "2K": "2K",
+          "4K": "4K"
+        }
+      },
+      "n": {
+        "max": 1
+      },
+      "options": {
+        "outputFormat": [
+          "png",
+          "jpeg"
+        ],
+        "responseFormat": [
+          "url",
+          "b64_json"
+        ]
+      },
+      "references": {
+        "formats": [
+          "png",
+          "jpeg",
+          "webp"
+        ]
+      },
+      "docs": "/zh/docs/api/image/seedream-5-pro/"
+    },
+    {
+      "id": "doubao-seedream-5-0-flash",
+      "protocol": "openai-images",
+      "billing": "image",
+      "summary": "Seedream 5.0 Flash，速度最快、价格最低，1K / 2K 同价，参考图不另收费。",
+      "generate": {
+        "endpoint": "/v1/images/generations"
+      },
+      "edit": [
+        {
+          "endpoint": "/v1/images/generations",
+          "upload": "json",
+          "field": "images",
+          "maxImages": 10,
+          "sources": [
+            "url",
+            "data-uri"
+          ]
+        },
+        {
+          "endpoint": "/v1/images/edits",
+          "upload": "multipart",
+          "field": "image",
+          "maxImages": 10,
+          "sources": [
+            "file"
+          ]
+        }
+      ],
+      "size": {
+        "param": "size-tier",
+        "ratios": [
+          "auto"
+        ],
+        "resolutions": [
+          "1K",
+          "2K"
+        ],
+        "defaultResolution": "1K",
+        "resolutionValues": {
+          "1K": "1K",
+          "2K": "2K"
+        }
+      },
+      "n": {
+        "max": 1
+      },
+      "options": {
+        "outputFormat": [
+          "jpeg",
+          "png"
+        ],
+        "responseFormat": [
+          "url",
+          "b64_json"
+        ]
+      },
+      "references": {
+        "formats": [
+          "png",
+          "jpeg",
+          "webp"
         ]
       },
       "docs": "/zh/docs/api/image/seedream-5-pro/"

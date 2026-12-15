@@ -1,7 +1,7 @@
 // Image model catalog and request planning.
 //
 // The 88API docs publish every image model's capability boundary at
-// https://88api.ai/helper/image-models.json (generated from the docs pages). The
+// https://88api.net/helper/image-models.json (generated from the docs pages). The
 // plugin ships a snapshot of it, caches the live copy for a day, and turns a
 // catalog entry plus the user's ratio / resolution choices into request fields.
 // Nothing in the catalog can change where requests go: endpoints must be one of
@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-export const CATALOG_URL = "https://88api.ai/helper/image-models.json";
+export const CATALOG_URL = "https://88api.net/helper/image-models.json";
 export const CATALOG_SCHEMA_VERSION = 1;
 export const CATALOG_TTL_MS = 24 * 60 * 60 * 1000;
 export const CATALOG_FETCH_TIMEOUT_MS = 8_000;
@@ -354,6 +354,6 @@ export function describeEntry(entry, available = null) {
     background: entry.options?.background,
     outputFormat: entry.options?.outputFormat,
     billing: entry.billing,
-    docs: entry.docs ? `https://88api.ai${entry.docs}` : null,
+    docs: entry.docs ? `https://88api.net${entry.docs}` : null,
   };
 }
